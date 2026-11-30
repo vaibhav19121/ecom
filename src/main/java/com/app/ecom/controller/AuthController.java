@@ -6,6 +6,8 @@ import com.app.ecom.dto.AuthResponse;
 import com.app.ecom.dto.LoginRequest;
 import com.app.ecom.dto.RefreshResponse;
 import com.app.ecom.dto.RegisterRequest;
+import com.app.ecom.dto.UserResponse;
+import com.app.ecom.entity.User;
 import com.app.ecom.security.RefreshTokenCookies;
 import com.app.ecom.security.RefreshTokenService;
 import com.app.ecom.service.AuthService;
@@ -15,7 +17,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -43,6 +47,16 @@ public class AuthController {
         @Valid @RequestBody LoginRequest request
     ) {
         return withRefreshCookie(authService.login(request));
+    }
+
+    /** The signed-in user, including their role. 401 when not signed in. */
+    @GetMapping("/me")
+    public ResponseEntity<?> me(@AuthenticationPrincipal User user) {
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(ApiResponse.error("Not authenticated."));
+        }
+        return ResponseEntity.ok(UserResponse.from(user));
     }
 
     /** Reads the refresh token from its HttpOnly cookie and returns a new access token. */

@@ -126,6 +126,7 @@ public class AuthService {
             user.getId(),
             user.getName(),
             user.getEmail(),
+            user.getRole(),
             accessToken,
             TOKEN_TYPE
         );

@@ -1,9 +1,14 @@
 package com.app.ecom.config;
 
+import com.app.ecom.enums.Role;
 import com.app.ecom.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -19,6 +24,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
 
@@ -62,7 +68,19 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/auth/**"
                 ).permitAll()
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/products", "/api/products/**"
+                ).permitAll()
+                // Back office: admins only.
+                .requestMatchers("/api/admin/**").hasRole(Role.ADMIN.name())
+                // Catalogue writes (create/update/delete products) are admin-only too.
+                .requestMatchers("/api/products", "/api/products/**").hasRole(Role.ADMIN.name())
                 .anyRequest().authenticated()
+            )
+            // Not signed in → 401 (so clients know to refresh / log in); signed in but wrong role → 403.
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
             )
             .addFilterBefore(
                 jwtAuthenticationFilter,
