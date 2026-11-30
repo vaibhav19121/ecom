@@ -1,14 +1,24 @@
 package com.app.ecom.controller;
 
+import com.app.ecom.common.exception.InvalidRefreshTokenException;
+import com.app.ecom.common.response.ApiResponse;
 import com.app.ecom.dto.AuthResponse;
 import com.app.ecom.dto.LoginRequest;
+import com.app.ecom.dto.RefreshResponse;
 import com.app.ecom.dto.RegisterRequest;
+import com.app.ecom.security.RefreshTokenCookies;
+import com.app.ecom.security.RefreshTokenService;
 import com.app.ecom.service.AuthService;
+import com.app.ecom.service.AuthService.AuthSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,18 +28,54 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final RefreshTokenService refreshTokenService;
+    private final RefreshTokenCookies refreshTokenCookies;
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(
         @Valid @RequestBody RegisterRequest request
     ) {
-        return ResponseEntity.ok(authService.register(request));
+        return withRefreshCookie(authService.register(request));
     }
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
         @Valid @RequestBody LoginRequest request
     ) {
-        return ResponseEntity.ok(authService.login(request));
+        return withRefreshCookie(authService.login(request));
+    }
+
+    /** Reads the refresh token from its HttpOnly cookie and returns a new access token. */
+    @PostMapping("/refresh")
+    public ResponseEntity<?> refresh(
+        @CookieValue(name = RefreshTokenCookies.NAME, required = false) String refreshToken
+    ) {
+        try {
+            return withRefreshCookie(authService.refresh(refreshToken));
+        } catch (InvalidRefreshTokenException ex) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .header(HttpHeaders.SET_COOKIE, refreshTokenCookies.clear().toString())
+                .body(ApiResponse.error(ex.getMessage()));
+        }
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+        @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authorization,
+        @CookieValue(name = RefreshTokenCookies.NAME, required = false) String refreshToken
+    ) {
+        authService.logout(authorization, refreshToken);
+        return ResponseEntity.noContent()
+            .header(HttpHeaders.SET_COOKIE, refreshTokenCookies.clear().toString())
+            .build();
+    }
+
+    private <T> ResponseEntity<T> withRefreshCookie(AuthSession<T> session) {
+        return ResponseEntity.ok()
+            .header(
+                HttpHeaders.SET_COOKIE,
+                refreshTokenCookies.create(session.refreshToken(), refreshTokenService.lifetime()).toString()
+            )
+            .body(session.body());
     }
 }

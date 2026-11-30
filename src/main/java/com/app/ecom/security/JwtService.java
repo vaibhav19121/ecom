@@ -46,6 +46,15 @@ public class JwtService {
             .getSubject();
     }
 
+    public Date extractExpiration(String token) {
+        return Jwts.parser()
+            .verifyWith(getSigningKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload()
+            .getExpiration();
+    }
+
     public boolean isTokenValid(
         String token,
         UserDetails userDetails
