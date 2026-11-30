@@ -4,6 +4,8 @@ import com.app.ecom.dto.product.ProductDetailResponse;
 import com.app.ecom.dto.product.ProductListResponse;
 import com.app.ecom.dto.product.ProductSearchCriteria;
 import com.app.ecom.service.ProductService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Public storefront catalogue. No authentication required. */
+@Tag(name = "Products", description = "Public storefront catalogue")
+@SecurityRequirements
 @RestController
 @RequestMapping("/api/products")
 @RequiredArgsConstructor

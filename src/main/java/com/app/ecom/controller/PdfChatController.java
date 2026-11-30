@@ -11,6 +11,7 @@ import com.app.ecom.service.ChatHistoryService;
 import com.app.ecom.service.ConversationService;
 import com.app.ecom.service.PdfChatService;
 import com.app.ecom.service.PdfIngestionService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.data.domain.Page;
@@ -25,6 +26,7 @@ import reactor.core.publisher.Flux;
 import java.util.UUID;
 
 
+@Tag(name = "PDF Chat", description = "Upload PDFs and chat with them")
 @RestController
 @RequestMapping("/api/ai")
 @RequiredArgsConstructor

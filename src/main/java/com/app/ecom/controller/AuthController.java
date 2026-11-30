@@ -13,6 +13,8 @@ import com.app.ecom.security.RefreshTokenService;
 import com.app.ecom.service.AuthService;
 import com.app.ecom.service.AuthService.AuthSession;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -26,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Auth", description = "Register, login, token refresh, logout and current user")
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
@@ -35,6 +38,7 @@ public class AuthController {
     private final RefreshTokenService refreshTokenService;
     private final RefreshTokenCookies refreshTokenCookies;
 
+    @SecurityRequirements
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(
         @Valid @RequestBody RegisterRequest request
@@ -42,6 +46,7 @@ public class AuthController {
         return withRefreshCookie(authService.register(request));
     }
 
+    @SecurityRequirements
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
         @Valid @RequestBody LoginRequest request
@@ -60,6 +65,7 @@ public class AuthController {
     }
 
     /** Reads the refresh token from its HttpOnly cookie and returns a new access token. */
+    @SecurityRequirements
     @PostMapping("/refresh")
     public ResponseEntity<?> refresh(
         @CookieValue(name = RefreshTokenCookies.NAME, required = false) String refreshToken

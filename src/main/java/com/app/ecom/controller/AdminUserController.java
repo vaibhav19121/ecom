@@ -7,6 +7,7 @@ import com.app.ecom.entity.User;
 import com.app.ecom.enums.Role;
 import com.app.ecom.service.UserAdminService;
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -14,6 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 /** User management for admins. Also protected by the /api/admin/** rule in SecurityConfig. */
+@Tag(name = "Admin – Users", description = "User and role management (ADMIN only)")
 @RestController
 @RequestMapping("/api/admin/users")
 @PreAuthorize("hasRole('ADMIN')")

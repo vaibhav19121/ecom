@@ -72,6 +72,10 @@ public class SecurityConfig {
                     HttpMethod.GET,
                     "/api/products", "/api/products/**"
                 ).permitAll()
+                // Swagger UI and OpenAPI spec (turned off entirely with SWAGGER_ENABLED=false).
+                .requestMatchers(
+                    "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**"
+                ).permitAll()
                 // Back office: admins only.
                 .requestMatchers("/api/admin/**").hasRole(Role.ADMIN.name())
                 // Catalogue writes (create/update/delete products) are admin-only too.
