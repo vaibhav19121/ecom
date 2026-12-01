@@ -1,0 +1,266 @@
+{
+  "docker-compose.yml": {
+    "mtime": 1795764636.889,
+    "seen": 1796033415.044781,
+    "ast_hash": "ca2dc4e7a4cbd58207127616ed4da87b",
+    "semantic_hash": "ca2dc4e7a4cbd58207127616ed4da87b"
+  },
+  "mvnw": {
+    "mtime": 1795424984.0,
+    "seen": 1796033415.0447848,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "pom.xml": {
+    "mtime": 1795769305.709,
+    "seen": 1796033415.044787,
+    "ast_hash": "7397c6988ba9ad9daddada2d2cbbdf46",
+    "semantic_hash": "7397c6988ba9ad9daddada2d2cbbdf46"
+  },
+  "src/main/java/com/app/ecom/EcomApplication.java": {
+    "mtime": 1795424984.0,
+    "seen": 1796033415.044788,
+    "ast_hash": "578ecb9df8c10ad29ed99fd493b388d8",
+    "semantic_hash": "578ecb9df8c10ad29ed99fd493b388d8"
+  },
+  "src/main/java/com/app/ecom/common/exception/AiServiceException.java": {
+    "mtime": 1795596999.46541,
+    "seen": 1796033415.044789,
+    "ast_hash": "71bfe9ecc3aa517f0fda55c412b6f09b",
+    "semantic_hash": "71bfe9ecc3aa517f0fda55c412b6f09b"
+  },
+  "src/main/java/com/app/ecom/common/exception/GlobalExceptionHandler.java": {
+    "mtime": 1795774365.304,
+    "seen": 1796033415.04479,
+    "ast_hash": "4507833ebcf32a216abdca6a56808b98",
+    "semantic_hash": "4507833ebcf32a216abdca6a56808b98"
+  },
+  "src/main/java/com/app/ecom/common/exception/ResourceNotFoundException.java": {
+    "mtime": 1795431416.312,
+    "seen": 1796033415.044791,
+    "ast_hash": "1acad0f2d78e0846ca0dea70ad1d8595",
+    "semantic_hash": "1acad0f2d78e0846ca0dea70ad1d8595"
+  },
+  "src/main/java/com/app/ecom/common/response/ApiResponse.java": {
+    "mtime": 1795432405.905,
+    "seen": 1796033415.0447922,
+    "ast_hash": "f5843dbbf92576714d10637416024f3b",
+    "semantic_hash": "f5843dbbf92576714d10637416024f3b"
+  },
+  "src/main/java/com/app/ecom/config/AIConfig.java": {
+    "mtime": 1795591238.124,
+    "seen": 1796033415.0447931,
+    "ast_hash": "a5a00c815282ef10be3275569d5db988",
+    "semantic_hash": "a5a00c815282ef10be3275569d5db988"
+  },
+  "src/main/java/com/app/ecom/config/SecurityConfig.java": {
+    "mtime": 1795782098.921,
+    "seen": 1796033415.044794,
+    "ast_hash": "61cb6145183a747bcbde08c27801d33b",
+    "semantic_hash": "61cb6145183a747bcbde08c27801d33b"
+  },
+  "src/main/java/com/app/ecom/config/UserDetailsConfig.java": {
+    "mtime": 1795773497.586,
+    "seen": 1796033415.0447948,
+    "ast_hash": "2dd36626b207d3f6643b910de5238ab7",
+    "semantic_hash": "2dd36626b207d3f6643b910de5238ab7"
+  },
+  "src/main/java/com/app/ecom/controller/AuthController.java": {
+    "mtime": 1795770974.017,
+    "seen": 1796033415.044796,
+    "ast_hash": "398103c47f72e2bafcd8d737a584d77f",
+    "semantic_hash": "398103c47f72e2bafcd8d737a584d77f"
+  },
+  "src/main/java/com/app/ecom/controller/PdfChatController.java": {
+    "mtime": 1795776127.471,
+    "seen": 1796033415.044796,
+    "ast_hash": "bbbb2fc1c8194a3df6d26e25bb9c7502",
+    "semantic_hash": "bbbb2fc1c8194a3df6d26e25bb9c7502"
+  },
+  "src/main/java/com/app/ecom/dto/AuthResponse.java": {
+    "mtime": 1795764423.903,
+    "seen": 1796033415.044797,
+    "ast_hash": "c415f8ca280937f50b55f6970d535bc6",
+    "semantic_hash": "c415f8ca280937f50b55f6970d535bc6"
+  },
+  "src/main/java/com/app/ecom/dto/ChatRequest.java": {
+    "mtime": 1795694760.326,
+    "seen": 1796033415.044798,
+    "ast_hash": "d8433bad634d3db3355e5919e64cf3d8",
+    "semantic_hash": "d8433bad634d3db3355e5919e64cf3d8"
+  },
+  "src/main/java/com/app/ecom/dto/ChatSource.java": {
+    "mtime": 1795686161.807,
+    "seen": 1796033415.044799,
+    "ast_hash": "ad58b111ec06336838d3ad1ad7816cf3",
+    "semantic_hash": "ad58b111ec06336838d3ad1ad7816cf3"
+  },
+  "src/main/java/com/app/ecom/dto/ChatStreamEvent.java": {
+    "mtime": 1795686124.376,
+    "seen": 1796033415.0448,
+    "ast_hash": "1fab0c5f33ceb798c9c1bc83bf743a0b",
+    "semantic_hash": "1fab0c5f33ceb798c9c1bc83bf743a0b"
+  },
+  "src/main/java/com/app/ecom/dto/CreateConversationRequest.java": {
+    "mtime": 1795693274.729,
+    "seen": 1796033415.044801,
+    "ast_hash": "1cbec9961cff2333d01f8ae0f9b89e11",
+    "semantic_hash": "1cbec9961cff2333d01f8ae0f9b89e11"
+  },
+  "src/main/java/com/app/ecom/dto/CreateConversationResponse.java": {
+    "mtime": 1795693381.387,
+    "seen": 1796033415.044801,
+    "ast_hash": "a22e7c3b45b2a461fbd5bea49d562326",
+    "semantic_hash": "a22e7c3b45b2a461fbd5bea49d562326"
+  },
+  "src/main/java/com/app/ecom/dto/LoginRequest.java": {
+    "mtime": 1795768927.562,
+    "seen": 1796033415.044802,
+    "ast_hash": "84df560dfe5a9342bafd57fc7979928a",
+    "semantic_hash": "84df560dfe5a9342bafd57fc7979928a"
+  },
+  "src/main/java/com/app/ecom/dto/PageResponse.java": {
+    "mtime": 1795758765.414,
+    "seen": 1796033415.0448031,
+    "ast_hash": "88a2384ae7c3153359c1f4a6a50edbd3",
+    "semantic_hash": "88a2384ae7c3153359c1f4a6a50edbd3"
+  },
+  "src/main/java/com/app/ecom/dto/RegisterRequest.java": {
+    "mtime": 1795769062.744,
+    "seen": 1796033415.044804,
+    "ast_hash": "a722260ff9914c177893915f8721f9d8",
+    "semantic_hash": "a722260ff9914c177893915f8721f9d8"
+  },
+  "src/main/java/com/app/ecom/entity/ChatMessage.java": {
+    "mtime": 1795690919.755,
+    "seen": 1796033415.044805,
+    "ast_hash": "8c33dd1313c51460d1242c1f4df36bb7",
+    "semantic_hash": "8c33dd1313c51460d1242c1f4df36bb7"
+  },
+  "src/main/java/com/app/ecom/entity/Conversation.java": {
+    "mtime": 1795690399.677,
+    "seen": 1796033415.044806,
+    "ast_hash": "09a91a8632f1a4321867644b5ceea3ee",
+    "semantic_hash": "09a91a8632f1a4321867644b5ceea3ee"
+  },
+  "src/main/java/com/app/ecom/entity/MessageSource.java": {
+    "mtime": 1795691084.046,
+    "seen": 1796033415.044807,
+    "ast_hash": "d23de8a2f29537861b8a345d6a95d0cf",
+    "semantic_hash": "d23de8a2f29537861b8a345d6a95d0cf"
+  },
+  "src/main/java/com/app/ecom/entity/User.java": {
+    "mtime": 1795769361.09,
+    "seen": 1796033415.044807,
+    "ast_hash": "62be09c67d3349809116fbbd5e6ec451",
+    "semantic_hash": "62be09c67d3349809116fbbd5e6ec451"
+  },
+  "src/main/java/com/app/ecom/enums/IngestionStatus.java": {
+    "mtime": 1795690933.975,
+    "seen": 1796033415.044808,
+    "ast_hash": "06baa4270f65c951e22a020a39aaf184",
+    "semantic_hash": "06baa4270f65c951e22a020a39aaf184"
+  },
+  "src/main/java/com/app/ecom/enums/MessageRole.java": {
+    "mtime": 1795690885.675,
+    "seen": 1796033415.0448089,
+    "ast_hash": "01cc0cb3bd68eb970e1388a2ae04750d",
+    "semantic_hash": "01cc0cb3bd68eb970e1388a2ae04750d"
+  },
+  "src/main/java/com/app/ecom/enums/MessageStatus.java": {
+    "mtime": 1795690912.287,
+    "seen": 1796033415.04481,
+    "ast_hash": "5f0671849166c692eadcb01cdebaa9c7",
+    "semantic_hash": "5f0671849166c692eadcb01cdebaa9c7"
+  },
+  "src/main/java/com/app/ecom/enums/Role.java": {
+    "mtime": 1795764509.66,
+    "seen": 1796033415.044811,
+    "ast_hash": "b4a18063ff8237b28e99e6474871d6a2",
+    "semantic_hash": "b4a18063ff8237b28e99e6474871d6a2"
+  },
+  "src/main/java/com/app/ecom/repository/ChatMessageRepository.java": {
+    "mtime": 1795763879.176,
+    "seen": 1796033415.044812,
+    "ast_hash": "5df070dcf1420fae4db91d60bd5014a3",
+    "semantic_hash": "5df070dcf1420fae4db91d60bd5014a3"
+  },
+  "src/main/java/com/app/ecom/repository/ConversationRepository.java": {
+    "mtime": 1795759315.145,
+    "seen": 1796033415.044812,
+    "ast_hash": "141633c11dadbff6ec3dcc8d45fa9301",
+    "semantic_hash": "141633c11dadbff6ec3dcc8d45fa9301"
+  },
+  "src/main/java/com/app/ecom/repository/MessageSourceRepository.java": {
+    "mtime": 1795691321.611,
+    "seen": 1796033415.0448132,
+    "ast_hash": "a83f7193280cd3b861e44eb63fb4da24",
+    "semantic_hash": "a83f7193280cd3b861e44eb63fb4da24"
+  },
+  "src/main/java/com/app/ecom/repository/UserRepository.java": {
+    "mtime": 1795770781.25,
+    "seen": 1796033415.044814,
+    "ast_hash": "cddec542a0d2615684f32f4db888bfd2",
+    "semantic_hash": "cddec542a0d2615684f32f4db888bfd2"
+  },
+  "src/main/java/com/app/ecom/security/JwtAuthenticationFilter.java": {
+    "mtime": 1795779595.195,
+    "seen": 1796033415.044815,
+    "ast_hash": "e83f5b9068a40d4f3eecfcb6fea39d7e",
+    "semantic_hash": "e83f5b9068a40d4f3eecfcb6fea39d7e"
+  },
+  "src/main/java/com/app/ecom/security/JwtService.java": {
+    "mtime": 1795773109.228,
+    "seen": 1796033415.0448158,
+    "ast_hash": "b28b8f1491cb8de806b0b8c09e5c3c65",
+    "semantic_hash": "b28b8f1491cb8de806b0b8c09e5c3c65"
+  },
+  "src/main/java/com/app/ecom/service/AiService.java": {
+    "mtime": 1795597478.646,
+    "seen": 1796033415.0448158,
+    "ast_hash": "b3f5550a2f3ca3459dc8ee90cfcf45c2",
+    "semantic_hash": "b3f5550a2f3ca3459dc8ee90cfcf45c2"
+  },
+  "src/main/java/com/app/ecom/service/AuthService.java": {
+    "mtime": 1795773109.268,
+    "seen": 1796033415.044817,
+    "ast_hash": "fc6d49ce1f1e4970d7390d5cb80a787d",
+    "semantic_hash": "fc6d49ce1f1e4970d7390d5cb80a787d"
+  },
+  "src/main/java/com/app/ecom/service/ChatHistoryService.java": {
+    "mtime": 1795763891.093,
+    "seen": 1796033415.044818,
+    "ast_hash": "b1b9ca921ede747fa7444ccb86ea14fb",
+    "semantic_hash": "b1b9ca921ede747fa7444ccb86ea14fb"
+  },
+  "src/main/java/com/app/ecom/service/ConversationService.java": {
+    "mtime": 1795760120.06,
+    "seen": 1796033415.0448189,
+    "ast_hash": "c4d30bef91e99255d8d550dbbe2f92fc",
+    "semantic_hash": "c4d30bef91e99255d8d550dbbe2f92fc"
+  },
+  "src/main/java/com/app/ecom/service/PdfChatService.java": {
+    "mtime": 1795696298.483,
+    "seen": 1796033415.04482,
+    "ast_hash": "35c530c953e76324ba6a578a86e81e47",
+    "semantic_hash": "35c530c953e76324ba6a578a86e81e47"
+  },
+  "src/main/java/com/app/ecom/service/PdfIngestionService.java": {
+    "mtime": 1795676218.48,
+    "seen": 1796033415.044821,
+    "ast_hash": "eff43fe6ec6277e7372ee3e7d360cda0",
+    "semantic_hash": "eff43fe6ec6277e7372ee3e7d360cda0"
+  },
+  "src/test/java/com/app/ecom/EcomApplicationTests.java": {
+    "mtime": 1795424984.0,
+    "seen": 1796033415.044821,
+    "ast_hash": "cf5eeecf1cc93c98c575a950580a3148",
+    "semantic_hash": "cf5eeecf1cc93c98c575a950580a3148"
+  },
+  "RUN.md": {
+    "mtime": 1795763907.474,
+    "seen": 1796033415.044822,
+    "ast_hash": "c9c7309e5418a9c9e379e49cb66c3330",
+    "semantic_hash": "c9c7309e5418a9c9e379e49cb66c3330"
+  }
+}
