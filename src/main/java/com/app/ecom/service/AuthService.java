@@ -1,5 +1,11 @@
 package com.app.ecom.service;
 
+import com.app.ecom.common.exception.ConflictException;
+import com.app.ecom.dto.UserResponse;
+import org.springframework.transaction.annotation.Transactional;
+import java.time.LocalDateTime;
+import java.util.Map;
+
 import com.app.ecom.dto.AuthResponse;
 import com.app.ecom.dto.LoginRequest;
 import com.app.ecom.dto.RefreshResponse;
@@ -40,16 +46,23 @@ public class AuthService {
     public record AuthSession<T>(T body, String refreshToken) {
     }
 
+    @Transactional
     public AuthSession<AuthResponse> register(RegisterRequest request) {
 
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already registered");
+        String email = request.getEmail().trim().toLowerCase();
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new ConflictException(
+                "An account with this email already exists.",
+                "email_taken",
+                Map.of("email", "This email is already registered.")
+            );
         }
 
         User user = new User();
 
-        user.setName(request.getName());
-        user.setEmail(request.getEmail());
+        user.setName(request.getName().trim());
+        user.setEmail(email);
+        user.setPhone(request.getPhone() == null || request.getPhone().isBlank() ? null : request.getPhone().trim());
         user.setPassword(
             passwordEncoder.encode(request.getPassword())
         );
@@ -61,20 +74,20 @@ public class AuthService {
         return startSession(savedUser);
     }
 
+    @Transactional
     public AuthSession<AuthResponse> login(LoginRequest request) {
 
+        String email = request.getEmail().trim().toLowerCase();
         authenticationManager.authenticate(
-            new UsernamePasswordAuthenticationToken(
-                request.getEmail(),
-                request.getPassword()
-            )
+            new UsernamePasswordAuthenticationToken(email, request.getPassword())
         );
 
-        User user = userRepository.findByEmail(request.getEmail())
+        User user = userRepository.findByEmailIgnoreCase(email)
             .orElseThrow(() ->
                 new UsernameNotFoundException("User not found")
             );
 
+        user.setLastLoginAt(LocalDateTime.now());
         return startSession(user);
     }
 
@@ -122,14 +135,7 @@ public class AuthService {
         String accessToken = jwtService.generateToken(user);
         String refreshToken = refreshTokenService.issue(user);
 
-        AuthResponse body = new AuthResponse(
-            user.getId(),
-            user.getName(),
-            user.getEmail(),
-            user.getRole(),
-            accessToken,
-            TOKEN_TYPE
-        );
+        AuthResponse body = new AuthResponse(UserResponse.from(user), accessToken, TOKEN_TYPE);
 
         return new AuthSession<>(body, refreshToken);
     }

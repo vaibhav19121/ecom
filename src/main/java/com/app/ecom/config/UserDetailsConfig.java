@@ -15,7 +15,7 @@ public class UserDetailsConfig {
     public UserDetailsService userDetailsService(
         UserRepository userRepository
     ) {
-        return email -> userRepository.findByEmail(email)
+        return email -> userRepository.findByEmailIgnoreCase(email)
             .orElseThrow(() ->
                 new UsernameNotFoundException("User not found")
             );

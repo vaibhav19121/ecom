@@ -1,0 +1,129 @@
+{
+  "serviceTypes": [
+    {
+      "id": "fitting",
+      "name": "Part fitting",
+      "description": "Bring a part you bought from us — or anywhere — and our technicians fit and test it.",
+      "durationMinutes": 60,
+      "priceFrom": 499,
+      "currency": "INR",
+      "appliesTo": "all"
+    },
+    {
+      "id": "battery",
+      "name": "Battery check & replacement",
+      "description": "State-of-health report, cell balancing, and pack replacement if needed.",
+      "durationMinutes": 60,
+      "priceFrom": 999,
+      "currency": "INR",
+      "appliesTo": "all"
+    },
+    {
+      "id": "charger",
+      "name": "Charger installation",
+      "description": "Wall charger or charging-station installation, wiring check and commissioning.",
+      "durationMinutes": 120,
+      "priceFrom": 1999,
+      "currency": "INR",
+      "appliesTo": "car"
+    },
+    {
+      "id": "brakes-tyres",
+      "name": "Brakes & tyres",
+      "description": "Pad and disc inspection or replacement, tyre fitting, balancing and alignment.",
+      "durationMinutes": 60,
+      "priceFrom": 799,
+      "currency": "INR",
+      "appliesTo": "all"
+    },
+    {
+      "id": "diagnostics",
+      "name": "Diagnostics & repair",
+      "description": "Fault-code scan, controller and wiring checks, and a repair estimate.",
+      "durationMinutes": 30,
+      "priceFrom": 0,
+      "currency": "INR",
+      "appliesTo": "all"
+    }
+  ],
+  "serviceCenters": [
+    {
+      "id": "blr-whitefield",
+      "name": "VoltDrive Service — Whitefield",
+      "address": "Plot 22, ITPL Main Road, Whitefield",
+      "city": "Bengaluru",
+      "phone": "+91 80 4110 2200",
+      "opensAt": "09:00",
+      "closesAt": "18:00",
+      "closedWeekdays": [
+        0
+      ],
+      "serviceTypeIds": [
+        "fitting",
+        "battery",
+        "charger",
+        "brakes-tyres",
+        "diagnostics"
+      ],
+      "bays": 3
+    },
+    {
+      "id": "mum-powai",
+      "name": "VoltDrive Service — Powai",
+      "address": "Unit 4, Saki Vihar Road, Powai",
+      "city": "Mumbai",
+      "phone": "+91 22 6120 8800",
+      "opensAt": "09:00",
+      "closesAt": "18:00",
+      "closedWeekdays": [
+        0
+      ],
+      "serviceTypeIds": [
+        "fitting",
+        "battery",
+        "charger",
+        "brakes-tyres",
+        "diagnostics"
+      ],
+      "bays": 3
+    },
+    {
+      "id": "pune-baner",
+      "name": "VoltDrive Service — Baner",
+      "address": "S.No. 41, Baner–Pashan Link Road",
+      "city": "Pune",
+      "phone": "+91 20 6730 4400",
+      "opensAt": "10:00",
+      "closesAt": "19:00",
+      "closedWeekdays": [
+        1
+      ],
+      "serviceTypeIds": [
+        "fitting",
+        "battery",
+        "brakes-tyres",
+        "diagnostics"
+      ],
+      "bays": 2
+    },
+    {
+      "id": "hyd-gachibowli",
+      "name": "VoltDrive Service — Gachibowli",
+      "address": "Survey 115, Financial District, Gachibowli",
+      "city": "Hyderabad",
+      "phone": "+91 40 4800 6600",
+      "opensAt": "09:00",
+      "closesAt": "18:00",
+      "closedWeekdays": [
+        0
+      ],
+      "serviceTypeIds": [
+        "fitting",
+        "battery",
+        "charger",
+        "diagnostics"
+      ],
+      "bays": 2
+    }
+  ]
+}

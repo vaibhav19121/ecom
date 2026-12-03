@@ -68,15 +68,23 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/auth/**"
                 ).permitAll()
+                // Storefront chat works for guests too; signed-in users get their own orders and appointments.
+                .requestMatchers(HttpMethod.POST, "/api/chat/sessions", "/api/chat/sessions/*/messages",
+                    "/api/chat/sessions/*/messages/stream").permitAll()
                 .requestMatchers(
                     HttpMethod.GET,
-                    "/api/products", "/api/products/**"
+                    "/api/products", "/api/products/**",
+                    "/api/service-types", "/api/service-centers", "/api/service-centers/**"
                 ).permitAll()
                 // Swagger UI and OpenAPI spec (turned off entirely with SWAGGER_ENABLED=false).
                 .requestMatchers(
                     "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**"
                 ).permitAll()
-                // Back office: admins only.
+                // Back office. Same rules as the storefront's admin-nav.ts.
+                .requestMatchers("/api/admin/appointments", "/api/admin/appointments/**")
+                    .hasAnyRole(Role.ADMIN.name(), Role.SERVICE_STAFF.name())
+                .requestMatchers("/api/admin/analytics", "/api/admin/analytics/**")
+                    .hasAnyRole(Role.ADMIN.name(), Role.ANALYST.name())
                 .requestMatchers("/api/admin/**").hasRole(Role.ADMIN.name())
                 // Catalogue writes (create/update/delete products) are admin-only too.
                 .requestMatchers("/api/products", "/api/products/**").hasRole(Role.ADMIN.name())

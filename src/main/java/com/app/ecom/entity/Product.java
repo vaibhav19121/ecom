@@ -79,6 +79,14 @@ public class Product {
     @Column(length = 20)
     private String tint;
 
+    /** Photo URL or site path (/images/...). Null shows the icon illustration. */
+    @Column(length = 500)
+    private String imageUrl;
+
+    /** Units available to sell. Admin-only; shoppers see {@link #effectiveAvailability()}. */
+    @Column(columnDefinition = "integer default 0 not null")
+    private int stock;
+
     @Column(columnDefinition = "TEXT")
     private String description;
 
@@ -114,6 +122,18 @@ public class Product {
 
     @Column(nullable = false)
     private Instant updatedAt;
+
+    /** "In stock" with no units left is really out of stock. */
+    public ProductAvailability effectiveAvailability() {
+        return availability == ProductAvailability.IN_STOCK && stock <= 0
+            ? ProductAvailability.OUT_OF_STOCK
+            : availability;
+    }
+
+    /** An offer only counts if the original price is actually higher. */
+    public BigDecimal effectiveCompareAtPrice() {
+        return compareAtPrice != null && compareAtPrice.compareTo(price) > 0 ? compareAtPrice : null;
+    }
 
     @PrePersist
     void onCreate() {

@@ -69,7 +69,7 @@ public class RefreshTokenService {
             throw new InvalidRefreshTokenException();
         }
 
-        if (!current.isActive(now)) {
+        if (!current.isActive(now) || !current.getUser().isActive()) {
             throw new InvalidRefreshTokenException();
         }
 
@@ -87,6 +87,12 @@ public class RefreshTokenService {
         refreshTokenRepository.findByTokenHashForUpdate(TokenHasher.sha256(raw))
             .filter(token -> token.getRevokedAt() == null)
             .ifPresent(token -> token.setRevokedAt(Instant.now()));
+    }
+
+    /** Signs a user out everywhere (e.g. when an admin deactivates the account). */
+    @Transactional
+    public void revokeAll(User user) {
+        refreshTokenRepository.revokeAllForUser(user, Instant.now());
     }
 
     @Scheduled(fixedRateString = "${security.jwt.revoked-cleanup-ms:3600000}")
