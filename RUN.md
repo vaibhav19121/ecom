@@ -78,12 +78,13 @@ Run from the repository root so the `.env` file is found. In an IDE, set the wor
 
 ### Option B: everything in Docker Compose
 
-The Dockerfile copies the built jar, so build it first:
+The Dockerfile builds the jar itself (multi-stage build), so no local build is needed:
 
 ```bash
-./mvnw clean package -DskipTests
 docker compose up --build
 ```
+
+For a server deployment (HTTPS, frontend and API on one domain), see `DEPLOY.md`.
 
 Compose passes the database settings, `OPENROUTER_API_KEY`, `JWT_SECRET` and the `ADMIN_*` variables from `.env` to
 the container. The optional settings above use their defaults; to change one, add it to the `environment:` section of
@@ -222,7 +223,6 @@ curl -N -X POST http://localhost:8080/api/ai/<conversationId>/stream \
   the app was started from a directory other than the repository root.
 - **Connection refused on 5432**: check that the `postgres` container is healthy (`docker compose ps`).
 - **Port already in use**: stop the local PostgreSQL on 5432, or the other app on 8080 or 5173.
-- **`Dockerfile` fails on `COPY target/*.jar`**: run `./mvnw clean package -DskipTests` first.
 - **Signed out after every page reload**: the refresh cookie isn't reaching the backend. Open the app through the Vite
   dev server (http://localhost:5173), not a different host, or set `REFRESH_COOKIE_SECURE=false` when using plain HTTP
   on a non-localhost address.

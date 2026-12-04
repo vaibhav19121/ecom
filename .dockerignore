@@ -1,0 +1,12 @@
+# Keep secrets, the frontend and build output out of the Docker build.
+.env
+.env.*
+.git
+target
+voltdrive-ev-parts
+graphify-out
+deploy
+*.md
+.idea
+.vscode
+**/.DS_Store

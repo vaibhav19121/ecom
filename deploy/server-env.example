@@ -1,0 +1,30 @@
+# Template for /opt/voltdrive/app/.env on the server. Copy it, fill in every <...>, then: chmod 600 .env
+# Never commit the filled-in file.
+
+# Site address. Your domain, or temporarily <ip-with-dashes>.sslip.io (see DEPLOY.md).
+DOMAIN=<shop.example.com>
+
+# Database (only reachable inside Docker). Use a long random password: openssl rand -hex 24
+DB_USERNAME=voltdrive
+DB_PASSWORD=<long-random-password>
+
+# Access-token signing key: openssl rand -base64 32
+JWT_SECRET=<base64-key>
+
+# OpenRouter (PDF chat, and the store chat's optional LLM fallback)
+OPENROUTER_API_KEY=<key>
+
+# First admin, created on first start if missing (password: 12+ characters). Can be removed afterwards.
+ADMIN_EMAIL=<admin@example.com>
+ADMIN_PASSWORD=<long-password>
+ADMIN_NAME=Administrator
+
+# Production switches
+SWAGGER_ENABLED=false
+SEED_DEMO_DATA=true
+# Lets customers mark their own orders as paid. Only for a demo; turn off once a real payment provider exists.
+PAYMENT_SIMULATOR_ENABLED=true
+CHAT_LLM_ENABLED=false
+
+# Where the React build lives on the server (mounted into Caddy)
+SITE_DIR=/opt/voltdrive/site
