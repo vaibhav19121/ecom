@@ -37,6 +37,8 @@ class AdminProductsApiTest extends IntegrationTest {
             .andExpect(jsonPath("$.sku").value(sku))
             .andExpect(jsonPath("$.tint").value("#b8860b"))
             .andExpect(jsonPath("$.imageUrl").doesNotExist())
+            .andExpect(jsonPath("$.createdAt").isNotEmpty())
+            .andExpect(jsonPath("$.updatedAt").isNotEmpty())
             .andReturn().getResponse().getContentAsString();
         String id = JsonPath.read(body, "$.id");
 
@@ -58,6 +60,30 @@ class AdminProductsApiTest extends IntegrationTest {
         mvc.perform(auth(json(patch("/api/admin/products/" + id), "{\"status\":\"draft\"}"), admin)).andExpect(status().isOk());
         mvc.perform(auth(delete("/api/admin/products/" + id), admin)).andExpect(status().isNoContent());
         mvc.perform(auth(get("/api/admin/products/" + id), admin)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void nullSpecIsAFieldErrorNotAServerError() throws Exception {
+        String admin = tokenFor(Role.ADMIN);
+        String body = productJson(sku(), "draft", 1).replace("[{\"label\":\"Power\",\"value\":\"7 kW\"}]", "[null]");
+        mvc.perform(auth(json(post("/api/admin/products"), body), admin))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.fieldErrors['specs.0']").exists());
+    }
+
+    @Test
+    void aDraftStillInSomeonesCartCanBeDeleted() throws Exception {
+        String admin = tokenFor(Role.ADMIN);
+        String customer = tokenFor(Role.USER);
+        String body = mvc.perform(auth(json(post("/api/admin/products"), productJson(sku(), "published", 5)), admin))
+            .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(body, "$.id");
+        mvc.perform(auth(json(post("/api/cart/items"), "{\"productId\":\"" + id + "\",\"quantity\":1}"), customer))
+            .andExpect(status().isOk());
+
+        mvc.perform(auth(json(patch("/api/admin/products/" + id), "{\"status\":\"draft\"}"), admin)).andExpect(status().isOk());
+        mvc.perform(auth(delete("/api/admin/products/" + id), admin)).andExpect(status().isNoContent());
+        mvc.perform(auth(get("/api/cart"), customer)).andExpect(jsonPath("$.items", hasSize(0)));
     }
 
     @Test

@@ -19,13 +19,17 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class ServiceBookingApiTest extends IntegrationTest {
 
-    /** A day 3–10 days out when Pune-Baner (2 bays, closed Mondays) is open, distinct per test. */
+    /**
+     * The {@code offset}-th open day (Pune-Baner: 2 bays; skipping Sundays and Mondays) from 3 days out.
+     * Counted in open days, so each offset is a different date and tests never share a centre's bays.
+     */
     static LocalDate openDay(int offset) {
-        LocalDate d = LocalDate.now(StoreClock.ZONE).plusDays(3 + offset);
-        while (d.getDayOfWeek() == DayOfWeek.MONDAY || d.getDayOfWeek() == DayOfWeek.SUNDAY) {
-            d = d.plusDays(1);
+        LocalDate d = LocalDate.now(StoreClock.ZONE).plusDays(3);
+        for (int seen = 0; ; d = d.plusDays(1)) {
+            if (d.getDayOfWeek() != DayOfWeek.MONDAY && d.getDayOfWeek() != DayOfWeek.SUNDAY && seen++ == offset) {
+                return d;
+            }
         }
-        return d;
     }
 
     String firstSlot(LocalDate date, String typeId) throws Exception {

@@ -3,6 +3,11 @@ package com.app.ecom.config;
 import com.app.ecom.enums.Role;
 import com.app.ecom.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.config.Customizer;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -21,6 +26,9 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -58,6 +66,8 @@ public class SecurityConfig {
 
         return http
             .csrf(AbstractHttpConfigurer::disable)
+            // Uses the corsConfigurationSource bean below; answers preflight (OPTIONS) requests before auth.
+            .cors(Customizer.withDefaults())
             .sessionManagement(session ->
                 session.sessionCreationPolicy(
                     SessionCreationPolicy.STATELESS
@@ -99,5 +109,29 @@ public class SecurityConfig {
                 UsernamePasswordAuthenticationFilter.class
             )
             .build();
+    }
+
+    /**
+     * Browser origins allowed to call the API from another origin, e.g. a dev server on
+     * http://localhost:5173. Empty (the default) allows none: in production Caddy serves the
+     * frontend and /api on the same origin, so no CORS is needed. Patterns such as
+     * http://localhost:* are accepted. Credentials are allowed so the refresh-token cookie works.
+     */
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource(@Value("${app.cors.allowed-origins:}") String allowedOrigins) {
+        List<String> origins = Arrays.stream(allowedOrigins.split(","))
+            .map(String::trim).filter(o -> !o.isEmpty()).toList();
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        if (origins.isEmpty()) {
+            return source;
+        }
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOriginPatterns(origins);
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "Idempotency-Key", "Cache-Control"));
+        config.setAllowCredentials(true);
+        config.setMaxAge(3600L);
+        source.registerCorsConfiguration("/api/**", config);
+        return source;
     }
 }

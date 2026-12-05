@@ -211,7 +211,8 @@ public class ServiceBookingService {
     }
 
     private Appointment own(User user, Long id) {
-        return appointmentRepository.findByIdAndUser(id, userRepository.getReferenceById(user.getId()))
+        // Locked: cancel and reschedule must not race a staff status change (see AdminAppointmentService).
+        return appointmentRepository.findByIdAndUserIdForUpdate(id, user.getId())
             .orElseThrow(() -> new ResourceNotFoundException("Appointment not found."));
     }
 

@@ -8,7 +8,6 @@ import com.app.ecom.dto.order.*;
 import com.app.ecom.entity.*;
 import com.app.ecom.enums.*;
 import com.app.ecom.repository.OrderRepository;
-import com.app.ecom.repository.ProductRepository;
 import com.app.ecom.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,8 +19,6 @@ import java.math.BigDecimal;
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.*;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /**
  * Checkout and the customer's orders. The server re-prices the cart, holds stock under row
@@ -34,9 +31,9 @@ public class OrderService {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final OrderRepository orderRepository;
-    private final ProductRepository productRepository;
     private final UserRepository userRepository;
     private final CartService cartService;
+    private final InventoryLocks inventoryLocks;
 
     @Value("${app.payments.simulator-enabled:true}")
     private boolean simulatorEnabled;
@@ -63,10 +60,8 @@ public class OrderService {
             throw staleCart();
         }
 
-        // Lock the products (in id order, so concurrent checkouts can't deadlock), then re-check prices and stock.
-        Map<String, Product> products = productRepository
-            .findAllByIdForUpdate(priced.items().stream().map(CartResponse.Line::productId).toList())
-            .stream().collect(Collectors.toMap(Product::getId, Function.identity()));
+        // Lock and reload the products, then re-check prices and stock against the current rows.
+        Map<String, Product> products = inventoryLocks.lock(priced.items().stream().map(CartResponse.Line::productId).toList());
 
         Order order = new Order();
         order.setId(newOrderId());
@@ -163,8 +158,13 @@ public class OrderService {
             order.setFulfillmentStatus(FulfillmentStatus.PROCESSING);
             order.addEvent("fulfillment", FulfillmentStatus.PROCESSING.value(), now, null);
         }
-        order.getLines().forEach(l -> l.getProduct().setUnitsSold(l.getProduct().getUnitsSold() + l.getQuantity()));
-        cartService.clear(order.getUser());
+        // Cart first, then products: the same lock order as checkout (user row, then product rows).
+        cartService.removeOrdered(order);
+        Map<String, Product> products = inventoryLocks.lock(order.getLines().stream().map(l -> l.getProduct().getId()).toList());
+        order.getLines().forEach(l -> {
+            Product p = products.get(l.getProduct().getId());
+            p.setUnitsSold(p.getUnitsSold() + l.getQuantity());
+        });
     }
 
     @Transactional

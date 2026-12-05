@@ -6,6 +6,7 @@ import com.app.ecom.common.exception.ResourceNotFoundException;
 import com.app.ecom.dto.cart.CartResponse;
 import com.app.ecom.entity.Cart;
 import com.app.ecom.entity.CartLine;
+import com.app.ecom.entity.Order;
 import com.app.ecom.entity.Product;
 import com.app.ecom.entity.User;
 import com.app.ecom.enums.ProductAvailability;
@@ -22,10 +23,12 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /** The signed-in user's cart. Every response is re-priced from the live catalogue. */
 @Service
@@ -44,12 +47,12 @@ public class CartService {
 
     @Transactional
     public CartResponse add(User user, String productId, int quantity) {
+        Cart cart = cartFor(user);
         Product product = productRepository.findByIdAndStatus(productId, ProductStatus.PUBLISHED)
             .orElseThrow(() -> new IllegalArgumentException("That product is not available."));
         if (product.effectiveAvailability() == ProductAvailability.OUT_OF_STOCK) {
             throw new ConflictException(product.getName() + " is out of stock.", "out_of_stock");
         }
-        Cart cart = cartFor(user);
         CartLine existing = cart.getLines().stream()
             .filter(l -> l.getProduct().getId().equals(productId)).findFirst().orElse(null);
         int total = (existing == null ? 0 : existing.getQuantity()) + Math.max(1, quantity);
@@ -106,17 +109,38 @@ public class CartService {
         return view(cart);
     }
 
-    /** Empties the cart after an order is placed. */
+    /**
+     * After payment, which can come long after checkout: takes out only what the paid order bought,
+     * so items added or increased while payment was pending stay in the cart.
+     */
     @Transactional
-    public void clear(User user) {
-        Cart cart = cartFor(user);
-        cart.getLines().clear();
-        cart.setPromoCode(null);
+    public void removeOrdered(Order order) {
+        Cart cart = cartFor(order.getUser());
+        Map<String, Integer> bought = new HashMap<>();
+        order.getLines().forEach(l -> bought.merge(l.getProduct().getId(), l.getQuantity(), Integer::sum));
+        for (Iterator<CartLine> it = cart.getLines().iterator(); it.hasNext(); ) {
+            CartLine line = it.next();
+            int left = line.getQuantity() - bought.getOrDefault(line.getProduct().getId(), 0);
+            if (left <= 0) {
+                it.remove();
+            } else {
+                line.setQuantity(left);
+            }
+        }
+        if (cart.getLines().isEmpty() || Objects.equals(cart.getPromoCode(), order.getPromoCode())) {
+            cart.setPromoCode(null);
+        }
     }
 
-    /** The cart entity for checkout (lines joined to live products). */
+    /**
+     * The user's cart (lines joined to live products), created on first use. Every cart operation
+     * goes through here and first locks the user's row, so concurrent requests for one user run one
+     * at a time: two first requests can't both insert a cart, and two adds can't lose a quantity.
+     */
     @Transactional
     public Cart cartFor(User user) {
+        userRepository.findByIdForUpdate(user.getId())
+            .orElseThrow(() -> new ResourceNotFoundException("Account not found."));
         return cartRepository.findByUser(user).orElseGet(() ->
             cartRepository.save(new Cart(userRepository.getReferenceById(user.getId()))));
     }
