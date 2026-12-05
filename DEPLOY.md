@@ -259,6 +259,38 @@ dc up -d
 
 Test a restore once, so you know it works before you need it.
 
+## 9a. Product images (Object Storage)
+
+Admins upload product photos from the product form. Spring Boot checks each file (JPEG, PNG or WebP by its bytes,
+5 MB max), stores it in the `volt_bucket` bucket as `products/<random-id>.<ext>`, and saves the public URL in the
+product. Shoppers' browsers load the images straight from Object Storage.
+
+```
+Admin form ──POST /api/admin/products/images──▶ Spring Boot ──PutObject (instance principal)──▶ volt_bucket
+     ◀────────────── { "url": "https://objectstorage.<region>.oraclecloud.com/n/<ns>/b/volt_bucket/o/products/…" }
+```
+
+1. **Console:** Object Storage → Buckets → `volt_bucket` → **Edit Visibility → Public**, and leave
+   "Allow users to list objects" **unticked**. (Never make `voltdrive-backups` public.)
+2. **Console:** Identity & Security → Policies → the policy from section 9 → **Edit Policy Statements** → add:
+   ```
+   Allow dynamic-group voltdrive-vms to manage objects in compartment voltdrive where target.bucket.name = 'volt_bucket'
+   ```
+   If you skipped the backup setup, create the `voltdrive-vms` dynamic group first (section 9, step 1).
+   If the bucket is in another compartment, use that compartment's name.
+3. **Server:** in `.env`, set `IMAGES_BUCKET=volt_bucket`, then `dc up -d --build`.
+4. **Check:** upload an image in Admin → Products → Edit; it should preview, and opening the image URL in a
+   private window should show it. `dc logs app | grep -i "image uploads"` prints the bucket URL in use.
+
+| Problem | Check |
+| ------- | ----- |
+| 503 "Image uploads aren't set up on this server" | `IMAGES_BUCKET` is empty in `.env` |
+| 503 "Image uploads are unavailable right now" | `dc logs app`: usually the policy is missing (404/`NotAuthorizedOrNotFound`) or still propagating (wait a few minutes) |
+| Upload works but the image doesn't load | The bucket isn't Public |
+
+Locally (on your Mac) the VM's identity isn't available: either leave `IMAGES_BUCKET` empty (uploads off; paste URLs)
+or set `OCI_AUTH=config-file` with an API key in `~/.oci/config` (`oci setup config`).
+
 ## 10. Useful commands
 
 ```bash

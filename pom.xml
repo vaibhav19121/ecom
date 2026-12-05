@@ -30,6 +30,7 @@
 		<java.version>17</java.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
 		<springdoc.version>3.2.1</springdoc.version>
+		<oci-sdk.version>3.103.0</oci-sdk.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
@@ -131,6 +132,18 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- OCI Object Storage, for product images uploaded from the admin. -->
+        <dependency>
+            <groupId>com.oracle.oci.sdk</groupId>
+            <artifactId>oci-java-sdk-objectstorage</artifactId>
+            <version>${oci-sdk.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.oci.sdk</groupId>
+            <artifactId>oci-java-sdk-common-httpclient-jersey3</artifactId>
+            <version>${oci-sdk.version}</version>
         </dependency>
 
         <!-- Swagger UI + OpenAPI docs at /swagger-ui.html and /v3/api-docs -->

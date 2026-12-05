@@ -8,14 +8,19 @@ import com.app.ecom.entity.User;
 import com.app.ecom.enums.ProductCategory;
 import com.app.ecom.enums.ProductStatus;
 import com.app.ecom.service.AdminProductService;
+import com.app.ecom.service.ProductImageService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 import java.util.Map;
 
@@ -27,6 +32,9 @@ import java.util.Map;
 public class AdminProductController {
 
     private final AdminProductService service;
+    private final ProductImageService images;
+
+    public record ImageUploadResponse(String url) {}
 
     /** Examples: ?q=charger&status=draft, ?category=batteries&sort=stock:asc */
     @GetMapping
@@ -68,6 +76,15 @@ public class AdminProductController {
         @AuthenticationPrincipal User admin
     ) {
         return ResponseEntity.ok(service.update(productId, body, admin));
+    }
+
+    /**
+     * Uploads a product photo (JPEG, PNG or WebP, up to 5 MB) and returns its public URL.
+     * The URL then goes into the product's imageUrl when the product is saved.
+     */
+    @PostMapping(path = "/images", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ImageUploadResponse> uploadImage(@RequestParam("file") MultipartFile file) throws IOException {
+        return ResponseEntity.status(HttpStatus.CREATED).body(new ImageUploadResponse(images.upload(file)));
     }
 
     @DeleteMapping("/{productId}")
