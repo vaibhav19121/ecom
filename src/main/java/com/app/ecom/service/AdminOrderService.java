@@ -6,6 +6,7 @@ import com.app.ecom.common.response.Paginated;
 import com.app.ecom.config.StoreClock;
 import com.app.ecom.dto.order.AdminOrderResponses;
 import com.app.ecom.entity.Order;
+import com.app.ecom.entity.Product;
 import com.app.ecom.entity.User;
 import com.app.ecom.enums.FulfillmentStatus;
 import com.app.ecom.enums.PaymentStatus;
@@ -32,6 +33,7 @@ public class AdminOrderService {
 
     private final OrderRepository orderRepository;
     private final AuditService auditService;
+    private final InventoryLocks inventoryLocks;
 
     public record Filters(String q, PaymentStatus paymentStatus, FulfillmentStatus fulfillmentStatus,
                           LocalDate from, LocalDate to, String sort, int page, int pageSize) {
@@ -69,12 +71,13 @@ public class AdminOrderService {
         order.addEvent("fulfillment", target.value(), now, note == null || note.isBlank() ? null : note.trim());
 
         if (target == FulfillmentStatus.CANCELLED) {
-            // Put held units back on sale.
-            order.getLines().forEach(line -> {
-                if (line.getReservedQuantity() > 0) {
-                    line.getProduct().setStock(line.getProduct().getStock() + line.getReservedQuantity());
-                    line.setReservedQuantity(0);
-                }
+            // Put held units back on sale, under the product locks checkout uses.
+            var held = order.getLines().stream().filter(l -> l.getReservedQuantity() > 0).toList();
+            var products = inventoryLocks.lock(held.stream().map(l -> l.getProduct().getId()).toList());
+            held.forEach(line -> {
+                Product p = products.get(line.getProduct().getId());
+                p.setStock(p.getStock() + line.getReservedQuantity());
+                line.setReservedQuantity(0);
             });
             order.setPaymentSessionId(null);
             if (order.getPaymentStatus() == PaymentStatus.PAID) {

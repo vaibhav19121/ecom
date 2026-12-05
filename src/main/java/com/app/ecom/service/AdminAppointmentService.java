@@ -52,7 +52,7 @@ public class AdminAppointmentService {
 
     @Transactional
     public AdminAppointmentView updateStatus(Long id, AppointmentStatus target, String note, User actor) {
-        Appointment a = appointmentRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Appointment not found."));
+        Appointment a = appointmentRepository.findByIdForUpdate(id).orElseThrow(() -> new ResourceNotFoundException("Appointment not found."));
         AppointmentStatus current = a.getStatus();
         if (!current.next().contains(target)) {
             throw new ConflictException("Can’t change “" + current.label() + "” to “" + target.label() + "”.", "invalid_transition");

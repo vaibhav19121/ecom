@@ -108,6 +108,21 @@ class OrdersApiTest extends CheckoutTest {
     }
 
     @Test
+    void paymentKeepsCartItemsAddedWhileItWasPending() throws Exception {
+        String token = tokenFor(Role.USER);
+        String created = checkout(token, addToCart(token, "acc-phone-mount", 1), "k-keep-cart");
+        String session = JsonPath.read(created, "$.payment.sessionId");
+        addToCart(token, "acc-phone-mount", 2); // the cart now holds 3; the pending order covers 1
+
+        mvc.perform(auth(json(post("/api/payments/" + session + "/simulate"), "{\"outcome\":\"success\"}"), token))
+            .andExpect(status().is2xxSuccessful());
+        mvc.perform(auth(get("/api/cart"), token))
+            .andExpect(jsonPath("$.items", hasSize(1)))
+            .andExpect(jsonPath("$.items[0].productId").value("acc-phone-mount"))
+            .andExpect(jsonPath("$.items[0].quantity").value(2));
+    }
+
+    @Test
     void failedPaymentCanBeRetried() throws Exception {
         String token = tokenFor(Role.USER);
         String created = checkout(token, addToCart(token, "acc-led-kit", 1), "k-retry");

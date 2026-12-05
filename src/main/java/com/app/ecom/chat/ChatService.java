@@ -5,6 +5,7 @@ import com.app.ecom.common.exception.ConflictException;
 import com.app.ecom.common.ratelimit.RateLimiter;
 import com.app.ecom.entity.User;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,8 @@ public class ChatService {
 
     private static final int RATE_LIMIT = 15;
     private static final Duration RATE_WINDOW = Duration.ofMinutes(1);
+    private static final Duration SESSION_WINDOW = Duration.ofHours(1);
+    private static final String TOO_FAST = "You’re sending messages too quickly. Please wait a moment.";
     private static final Duration SESSION_IDLE = Duration.ofHours(12);
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final Duration MODEL_TIMEOUT = Duration.ofSeconds(25);
@@ -38,12 +41,18 @@ public class ChatService {
     private final ChatEngine engine;
     private final AssistantModel model;
     private final RateLimiter rateLimiter;
+    private final int messagesPerClient;
+    private final int sessionsPerClient;
 
-    public ChatService(ChatSessionRepository sessionRepository, ChatEngine engine, AssistantModel model, RateLimiter rateLimiter) {
+    public ChatService(ChatSessionRepository sessionRepository, ChatEngine engine, AssistantModel model, RateLimiter rateLimiter,
+                       @Value("${app.rate-limit.chat-messages-per-client:30}") int messagesPerClient,
+                       @Value("${app.rate-limit.chat-sessions-per-client:20}") int sessionsPerClient) {
         this.sessionRepository = sessionRepository;
         this.engine = engine;
         this.model = model;
         this.rateLimiter = rateLimiter;
+        this.messagesPerClient = messagesPerClient;
+        this.sessionsPerClient = sessionsPerClient;
     }
 
     /**
@@ -54,7 +63,10 @@ public class ChatService {
     }
 
     @Transactional
-    public Session start(User user) {
+    public Session start(User user, String clientKey) {
+        // Sessions are free to create, so the message limits below also count per client, not just per session.
+        rateLimiter.check("chat-session", clientKey, sessionsPerClient, SESSION_WINDOW,
+            "Too many new conversations. Please continue an existing one or try again later.");
         ChatSession session = new ChatSession();
         session.setId("chat_" + hex(9));
         session.setUserId(user == null ? null : user.getId());
@@ -67,7 +79,7 @@ public class ChatService {
 
     /** Validates the message, applies the rate limit and runs the rules. Errors here are thrown before any reply starts. */
     @Transactional
-    public Turn begin(String sessionId, SendRequest request, User user) {
+    public Turn begin(String sessionId, SendRequest request, User user, String clientKey) {
         ChatSession session = sessionRepository.findById(sessionId)
             .orElseThrow(() -> new ConflictException("This chat has expired. Start a new conversation.", "session_expired",
                 Map.of("session", "expired")));
@@ -76,7 +88,8 @@ public class ChatService {
             throw new ConflictException("Your sign-in changed. Please start a new conversation.", "session_expired",
                 Map.of("session", "expired"));
         }
-        rateLimit(sessionId);
+        rateLimiter.check("chat", sessionId, RATE_LIMIT, RATE_WINDOW, TOO_FAST);
+        rateLimiter.check("chat-client", clientKey, messagesPerClient, RATE_WINDOW, TOO_FAST);
         session.setLastActivityAt(Instant.now());
 
         String text = request.text() == null ? "" : request.text().trim();
@@ -100,8 +113,8 @@ public class ChatService {
 
     /** The whole reply at once (JSON endpoint). */
     @Transactional
-    public SendResponse send(String sessionId, SendRequest request, User user) {
-        Turn turn = begin(sessionId, request, user);
+    public SendResponse send(String sessionId, SendRequest request, User user, String clientKey) {
+        Turn turn = begin(sessionId, request, user, clientKey);
         Reply reply = turn.reply();
         if (turn.needsModel()) {
             String answer = null;
@@ -186,10 +199,6 @@ public class ChatService {
             ? "I’ve passed this conversation to our support team. Someone will contact you on your registered number within 2 working hours (9 am–7 pm, Mon–Sat)."
             : "I’ve passed this conversation to our support team. For a call back, please sign in — or reach us directly at +91 80 4110 2200 (9 am–7 pm, Mon–Sat).";
         return new Reply(text, List.of(new EscalationBlock(ticketId, user != null ? "Call back" : "Phone")), null);
-    }
-
-    private void rateLimit(String sessionId) {
-        rateLimiter.check("chat", sessionId, RATE_LIMIT, RATE_WINDOW, "You’re sending messages too quickly. Please wait a moment.");
     }
 
     @Scheduled(fixedRate = 3_600_000)

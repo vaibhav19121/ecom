@@ -72,7 +72,7 @@ public record ProductInput(
     List<@NotBlank @Size(max = 120) String> inTheBox,
 
     @NotNull @Size(max = 12, message = "Up to 12 specs.")
-    List<@Valid Spec> specs
+    List<@NotNull(message = "Remove the empty spec.") @Valid Spec> specs
 ) {
 
     public static final String ICONS = "^(helmet|cover|mat|seat|phone|lock|light|cleaning|battery|battery-pack|charger"

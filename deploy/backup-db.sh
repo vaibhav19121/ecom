@@ -4,6 +4,8 @@
 # Run from cron, e.g.:
 #   30 2 * * * /opt/voltdrive/app/deploy/backup-db.sh >> /opt/voltdrive/backups/backup.log 2>&1
 set -euo pipefail
+# Dumps hold customer data and password hashes: owner-only for the directory and every file.
+umask 077
 
 cd "$(dirname "$0")/.."
 BACKUP_DIR="${BACKUP_DIR:-/opt/voltdrive/backups}"
@@ -11,6 +13,7 @@ KEEP_DAYS="${KEEP_DAYS:-14}"
 BACKUP_BUCKET="${BACKUP_BUCKET:-}"
 
 mkdir -p "$BACKUP_DIR"
+chmod 700 "$BACKUP_DIR"
 file="$BACKUP_DIR/springdb-$(date +%Y%m%d-%H%M%S).sql.gz"
 
 docker compose -f docker-compose.prod.yml exec -T postgres \

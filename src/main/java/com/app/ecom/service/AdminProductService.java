@@ -13,6 +13,7 @@ import com.app.ecom.entity.ProductSpec;
 import com.app.ecom.entity.User;
 import com.app.ecom.enums.ProductCategory;
 import com.app.ecom.enums.ProductStatus;
+import com.app.ecom.repository.CartRepository;
 import com.app.ecom.repository.ProductRepository;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.validation.ConstraintViolation;
@@ -42,6 +43,8 @@ public class AdminProductService {
     private final Validator validator;
     private final JsonMapper jsonMapper;
     private final ProductOrderHistory orderHistory;
+    private final InventoryLocks inventoryLocks;
+    private final CartRepository cartRepository;
 
     public record Filters(String q, ProductStatus status, ProductCategory category, String sort, int page, int pageSize) {
     }
@@ -68,7 +71,8 @@ public class AdminProductService {
         Product product = new Product();
         product.setId(uniqueId(input.name()));
         apply(product, input);
-        productRepository.save(product);
+        // The id is assigned, so save() merges and returns a different instance; only that one has the timestamps.
+        product = productRepository.save(product);
         auditService.record(actor, "product.create", "product", product.getId(), "Created " + product.getName());
         return AdminProductResponse.from(product);
     }
@@ -79,7 +83,8 @@ public class AdminProductService {
      */
     @Transactional
     public AdminProductResponse update(String id, Map<String, Object> body, User actor) {
-        Product product = find(id);
+        // Locked like checkout does, so an edit can't write back a stock level read before a reservation.
+        Product product = findForUpdate(id);
 
         if (body.size() == 1 && body.containsKey("status")) {
             ProductStatus next = ProductStatus.fromValue(String.valueOf(body.get("status")));
@@ -114,11 +119,13 @@ public class AdminProductService {
     /** Only drafts that were never ordered can be deleted; anything else is archived, to keep order history intact. */
     @Transactional
     public void delete(String id, User actor) {
-        Product product = find(id);
+        Product product = findForUpdate(id);
         if (product.getStatus() != ProductStatus.DRAFT || orderHistory.hasBeenOrdered(id)) {
             throw new ConflictException(
                 "Only unpublished drafts that have never been ordered can be deleted. Archive this product instead.");
         }
+        // It may still sit in carts from when it was published; those lines go with it.
+        cartRepository.deleteLinesForProduct(id);
         productRepository.delete(product);
         auditService.record(actor, "product.delete", "product", id, "Deleted draft " + product.getName());
     }
@@ -175,6 +182,14 @@ public class AdminProductService {
 
     private Product find(String id) {
         return productRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Product not found."));
+    }
+
+    private Product findForUpdate(String id) {
+        Product product = inventoryLocks.lock(List.of(id)).get(id);
+        if (product == null) {
+            throw new ResourceNotFoundException("Product not found.");
+        }
+        return product;
     }
 
     private String uniqueId(String name) {
