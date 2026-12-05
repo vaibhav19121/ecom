@@ -26,5 +26,12 @@ SEED_DEMO_DATA=true
 PAYMENT_SIMULATOR_ENABLED=true
 CHAT_LLM_ENABLED=false
 
+# Product image uploads (admin → OCI Object Storage). The bucket must be Public, and the VM's dynamic group
+# needs a policy for it (see DEPLOY.md, "Product images"). Leave IMAGES_BUCKET empty to turn uploads off.
+IMAGES_BUCKET=volt_bucket
+# Optional: looked up from the VM when empty.
+OCI_REGION=
+OCI_NAMESPACE=
+
 # Where the React build lives on the server (mounted into Caddy)
 SITE_DIR=/opt/voltdrive/site
