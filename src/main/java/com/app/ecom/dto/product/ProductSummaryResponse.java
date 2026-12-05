@@ -24,6 +24,7 @@ public record ProductSummaryResponse(
     String compatibility,
     String icon,
     String tint,
+    String imageUrl,
     Instant createdAt
 ) {
 
@@ -35,15 +36,16 @@ public record ProductSummaryResponse(
             p.getBrand(),
             p.getCategory(),
             p.getPrice(),
-            p.getCompareAtPrice(),
+            p.effectiveCompareAtPrice(),
             p.getCurrency(),
             p.getRating(),
             p.getReviewCount(),
-            p.getAvailability(),
+            p.effectiveAvailability(),
             p.getShortDescription(),
             p.getCompatibility(),
             p.getIcon(),
             p.getTint(),
+            p.getImageUrl(),
             p.getCreatedAt()
         );
     }

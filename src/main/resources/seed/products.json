@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "acc-aero-helmet",
+    "name": "AeroShell Smart Helmet",
+    "brand": "VoltDrive Gear",
+    "price": 6499,
+    "rating": 4.6,
+    "reviewCount": 412,
+    "availability": "in_stock",
+    "shortDescription": "ISI-certified full-face helmet with Bluetooth intercom and rear brake light.",
+    "compatibility": "All scooters & motorcycles",
+    "icon": "helmet",
+    "description": "A lightweight polycarbonate shell with a built-in Bluetooth 5.3 intercom, noise-cancelling mic and an LED brake light that reacts to deceleration.",
+    "highlights": [
+      "ISI & DOT certified",
+      "Bluetooth intercom up to 800 m",
+      "Auto brake light",
+      "Anti-fog visor"
+    ],
+    "specs": [
+      {
+        "label": "Weight",
+        "value": "1.35 kg"
+      },
+      {
+        "label": "Sizes",
+        "value": "M, L, XL"
+      },
+      {
+        "label": "Battery life",
+        "value": "12 h talk time"
+      }
+    ],
+    "inTheBox": [
+      "Helmet",
+      "USB-C cable",
+      "Helmet bag"
+    ],
+    "warrantyMonths": 12,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": 7999,
+    "tint": "#13867a",
+    "imageUrl": "/images/products/acc-aero-helmet.jpg",
+    "sku": "VD-ACC-101",
+    "createdAt": "2026-10-20T00:00:00.000Z",
+    "unitsSold": 95
+  },
+  {
+    "id": "acc-car-cover",
+    "name": "All-Weather Car Cover",
+    "brand": "Ampwise",
+    "price": 3299,
+    "rating": 4.3,
+    "reviewCount": 228,
+    "availability": "in_stock",
+    "shortDescription": "Breathable, UV-resistant cover with a zip flap for the charging port.",
+    "compatibility": "Hatchbacks, sedans & SUVs (sized at checkout)",
+    "icon": "cover",
+    "description": "Triple-layer fabric keeps out rain, dust and UV while letting moisture escape. A zipped flap lets you charge without removing the cover.",
+    "highlights": [
+      "Charging-port flap",
+      "Waterproof seams",
+      "Mirror pockets",
+      "Storage pouch"
+    ],
+    "specs": [
+      {
+        "label": "Material",
+        "value": "PEVA + non-woven"
+      },
+      {
+        "label": "UV protection",
+        "value": "UPF 50+"
+      }
+    ],
+    "inTheBox": [
+      "Cover",
+      "Lock cable",
+      "Storage pouch"
+    ],
+    "warrantyMonths": 6,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#13867a",
+    "imageUrl": "/images/products/acc-car-cover.jpg",
+    "sku": "VD-ACC-102",
+    "createdAt": "2026-08-01T00:00:00.000Z",
+    "unitsSold": 70
+  },
+  {
+    "id": "acc-floor-mats",
+    "name": "3D Floor Mat Set",
+    "brand": "VoltDrive Gear",
+    "price": 4999,
+    "rating": 4.5,
+    "reviewCount": 190,
+    "availability": "in_stock",
+    "shortDescription": "Laser-measured, raised-edge mats that trap water and grit.",
+    "compatibility": "Most electric cars",
+    "icon": "mat",
+    "description": "Odourless TPE mats moulded to each model’s floor, with raised edges and anti-slip backing.",
+    "highlights": [
+      "Model-specific fit",
+      "Raised edges",
+      "Easy to wash"
+    ],
+    "specs": [
+      {
+        "label": "Material",
+        "value": "TPE"
+      },
+      {
+        "label": "Pieces",
+        "value": "4 + boot liner"
+      }
+    ],
+    "inTheBox": [
+      "Front mats (2)",
+      "Rear mats (2)",
+      "Boot liner"
+    ],
+    "warrantyMonths": 24,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#13867a",
+    "imageUrl": "/images/products/acc-floor-mats.jpg",
+    "sku": "VD-ACC-103",
+    "createdAt": "2026-05-13T00:00:00.000Z",
+    "unitsSold": 65
+  },
+  {
+    "id": "acc-seat-covers",
+    "name": "Ventilated Seat Covers",
+    "brand": "Ampwise",
+    "price": 7499,
+    "rating": 4.1,
+    "reviewCount": 96,
+    "availability": "in_stock",
+    "shortDescription": "Perforated faux-leather covers, airbag-safe side seams.",
+    "compatibility": "Sedans & SUVs",
+    "icon": "seat",
+    "description": "Perforated faux leather with breathable mesh panels. Side seams tear away cleanly so seat airbags deploy normally.",
+    "highlights": [
+      "Airbag-compatible",
+      "Perforated for airflow",
+      "Full set for 5 seats"
+    ],
+    "specs": [
+      {
+        "label": "Material",
+        "value": "PU leather + mesh"
+      }
+    ],
+    "inTheBox": [
+      "Seat covers (5)",
+      "Headrest covers (5)",
+      "Fitting tool"
+    ],
+    "warrantyMonths": 12,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": 8999,
+    "tint": "#13867a",
+    "imageUrl": "/images/products/acc-seat-covers.jpg",
+    "sku": "VD-ACC-104",
+    "createdAt": "2026-10-30T00:00:00.000Z",
+    "unitsSold": 40
+  },
+  {
+    "id": "acc-phone-mount",
+    "name": "MagSafe Phone Mount with Charging",
+    "brand": "Gridline",
+    "price": 1999,
+    "rating": 4.4,
+    "reviewCount": 537,
+    "availability": "in_stock",
+    "shortDescription": "15 W wireless charging mount for dashboards and handlebars.",
+    "compatibility": "All cars, scooters & motorcycles",
+    "icon": "phone",
+    "description": "A strong magnetic mount with 15 W wireless charging. Ships with dashboard, vent and handlebar bases.",
+    "highlights": [
+      "15 W wireless charging",
+      "3 mounting bases",
+      "Vibration damping"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "15 W Qi2"
+      },
+      {
+        "label": "Input",
+        "value": "USB-C, 20 W"
+      }
+    ],
+    "inTheBox": [
+      "Mount head",
+      "Dash, vent & handlebar bases",
+      "USB-C cable"
+    ],
+    "warrantyMonths": 12,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#13867a",
+    "imageUrl": "/images/products/acc-phone-mount.jpg",
+    "sku": "VD-ACC-105",
+    "createdAt": "2026-11-19T00:00:00.000Z",
+    "unitsSold": 88
+  },
+  {
+    "id": "acc-disc-lock",
+    "name": "Alarm Disc Lock",
+    "brand": "Gridline",
+    "price": 1499,
+    "rating": 4.2,
+    "reviewCount": 301,
+    "availability": "out_of_stock",
+    "shortDescription": "110 dB alarm disc lock with reminder cable.",
+    "compatibility": "All scooters & motorcycles",
+    "icon": "lock",
+    "description": "Hardened steel disc lock that sounds a 110 dB alarm when moved. Includes a bright reminder cable so you don’t ride off with it on.",
+    "highlights": [
+      "110 dB alarm",
+      "Hardened steel pin",
+      "Reminder cable"
+    ],
+    "specs": [
+      {
+        "label": "Pin diameter",
+        "value": "6 mm"
+      }
+    ],
+    "inTheBox": [
+      "Disc lock",
+      "2 keys",
+      "Reminder cable",
+      "Pouch"
+    ],
+    "warrantyMonths": 12,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#13867a",
+    "imageUrl": "/images/products/acc-disc-lock.jpg",
+    "sku": "VD-ACC-106",
+    "createdAt": "2026-07-02T00:00:00.000Z",
+    "unitsSold": 55
+  },
+  {
+    "id": "acc-led-kit",
+    "name": "Ambient LED Interior Kit",
+    "brand": "VoltDrive Gear",
+    "price": 2799,
+    "rating": 4,
+    "reviewCount": 74,
+    "availability": "pre_order",
+    "shortDescription": "App-controlled footwell and dash lighting, 64 colours.",
+    "compatibility": "Most electric cars",
+    "icon": "light",
+    "description": "Low-draw LED strips for footwells and dash trim, controlled from a phone app or synced to music.",
+    "highlights": [
+      "64 colours",
+      "App control",
+      "Under 3 W draw"
+    ],
+    "specs": [
+      {
+        "label": "Power",
+        "value": "12 V, 2.8 W"
+      }
+    ],
+    "inTheBox": [
+      "LED strips (4)",
+      "Controller",
+      "Fitting clips"
+    ],
+    "warrantyMonths": 12,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#13867a",
+    "imageUrl": "/images/products/acc-led-kit.jpg",
+    "sku": "VD-ACC-107",
+    "createdAt": "2026-11-24T00:00:00.000Z",
+    "unitsSold": 30
+  },
+  {
+    "id": "acc-care-kit",
+    "name": "Waterless Wash & Care Kit",
+    "brand": "Ampwise",
+    "price": 899,
+    "rating": 4.3,
+    "reviewCount": 640,
+    "availability": "in_stock",
+    "shortDescription": "Waterless wash, interior cleaner and microfibre cloths.",
+    "compatibility": "Any vehicle",
+    "icon": "cleaning",
+    "description": "Everything you need to clean an EV without a hose: waterless wash, interior and screen cleaner, and three microfibre cloths.",
+    "highlights": [
+      "No water needed",
+      "Safe on screens",
+      "Biodegradable"
+    ],
+    "specs": [
+      {
+        "label": "Volume",
+        "value": "2 × 500 ml"
+      }
+    ],
+    "inTheBox": [
+      "Waterless wash",
+      "Interior cleaner",
+      "Microfibre cloths (3)"
+    ],
+    "warrantyMonths": 0,
+    "category": "accessories",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#13867a",
+    "imageUrl": null,
+    "sku": "VD-ACC-108",
+    "createdAt": "2026-09-30T00:00:00.000Z",
+    "unitsSold": 80
+  },
+  {
+    "id": "bat-swap-2kwh",
+    "name": "SwapPack 2.0 kWh Scooter Battery",
+    "brand": "Helix Cells",
+    "price": 32999,
+    "rating": 4.5,
+    "reviewCount": 158,
+    "availability": "in_stock",
+    "shortDescription": "Removable LFP pack that adds about 70 km of range.",
+    "compatibility": "Electric scooters with 60–72 V removable packs",
+    "icon": "battery-pack",
+    "description": "A removable LFP battery you can carry indoors to charge. Use it as a spare or a replacement for your scooter’s original pack.",
+    "highlights": [
+      "LFP cells, 2,500+ cycles",
+      "~70 km per pack",
+      "Carry handle, 10.5 kg",
+      "IP67"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "2.0 kWh"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP"
+      },
+      {
+        "label": "Weight",
+        "value": "10.5 kg"
+      }
+    ],
+    "inTheBox": [
+      "Battery pack",
+      "Portable charger"
+    ],
+    "warrantyMonths": 36,
+    "category": "batteries",
+    "currency": "INR",
+    "compareAtPrice": 36999,
+    "tint": "#1f5fa8",
+    "imageUrl": "/images/products/bat-swap-2kwh.jpg",
+    "sku": "VD-BAT-101",
+    "createdAt": "2026-08-31T00:00:00.000Z",
+    "unitsSold": 85
+  },
+  {
+    "id": "bat-moto-4kwh",
+    "name": "TrackCell 4.4 kWh Motorcycle Pack",
+    "brand": "Helix Cells",
+    "price": 74999,
+    "rating": 4.6,
+    "reviewCount": 61,
+    "availability": "pre_order",
+    "shortDescription": "High-discharge NMC pack for electric motorcycles.",
+    "compatibility": "Electric motorcycles with 72 V systems",
+    "icon": "battery",
+    "description": "A high-discharge NMC pack with active thermal management, built for sustained highway riding.",
+    "highlights": [
+      "Active thermal management",
+      "Supports 3C fast charge",
+      "Fitted at a service centre"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "4.4 kWh"
+      },
+      {
+        "label": "Chemistry",
+        "value": "NMC 811"
+      }
+    ],
+    "inTheBox": [
+      "Battery pack",
+      "Installation at service centre"
+    ],
+    "warrantyMonths": 60,
+    "category": "batteries",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#1f5fa8",
+    "imageUrl": "/images/products/bat-moto-4kwh.jpg",
+    "sku": "VD-BAT-102",
+    "createdAt": "2026-11-14T00:00:00.000Z",
+    "unitsSold": 45
+  },
+  {
+    "id": "bat-aux-12v",
+    "name": "12 V Lithium Auxiliary Battery",
+    "brand": "Kinetik Parts",
+    "price": 8499,
+    "rating": 4.2,
+    "reviewCount": 203,
+    "availability": "in_stock",
+    "shortDescription": "Replaces the 12 V lead-acid battery that powers lights and electronics.",
+    "compatibility": "Most electric cars",
+    "icon": "battery",
+    "description": "A drop-in lithium replacement for the 12 V auxiliary battery. Lighter, longer-lasting and maintenance-free.",
+    "highlights": [
+      "70% lighter than lead-acid",
+      "Built-in BMS",
+      "Drop-in fit"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "40 Ah"
+      },
+      {
+        "label": "Voltage",
+        "value": "12.8 V"
+      }
+    ],
+    "inTheBox": [
+      "Battery",
+      "Terminal adapters"
+    ],
+    "warrantyMonths": 36,
+    "category": "batteries",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#1f5fa8",
+    "imageUrl": "/images/products/bat-aux-12v.jpg",
+    "sku": "VD-BAT-103",
+    "createdAt": "2026-06-02T00:00:00.000Z",
+    "unitsSold": 60
+  },
+  {
+    "id": "bat-power-bank",
+    "name": "Roadside Jump & Power Bank",
+    "brand": "Gridline",
+    "price": 5999,
+    "rating": 4.4,
+    "reviewCount": 318,
+    "availability": "in_stock",
+    "shortDescription": "Jump-starts a flat 12 V battery and charges laptops over USB-C.",
+    "compatibility": "All cars",
+    "icon": "battery-pack",
+    "description": "Revives a flat 12 V auxiliary battery so your car can boot and connect to a charger. Doubles as a 100 W USB-C power bank.",
+    "highlights": [
+      "1,000 A peak",
+      "100 W USB-C PD",
+      "Built-in torch"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "20,000 mAh"
+      }
+    ],
+    "inTheBox": [
+      "Power bank",
+      "Smart clamps",
+      "USB-C cable",
+      "Case"
+    ],
+    "warrantyMonths": 18,
+    "category": "batteries",
+    "currency": "INR",
+    "compareAtPrice": 6999,
+    "tint": "#1f5fa8",
+    "imageUrl": "/images/products/bat-power-bank.jpg",
+    "sku": "VD-BAT-104",
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "unitsSold": 72
+  },
+  {
+    "id": "chg-portable-3kw",
+    "name": "Portable 3.3 kW Charger",
+    "brand": "Orbit Charge",
+    "price": 14999,
+    "rating": 4.5,
+    "reviewCount": 489,
+    "availability": "in_stock",
+    "shortDescription": "Plugs into a 16 A socket, Type 2 connector, adjustable current.",
+    "compatibility": "All cars with a Type 2 port",
+    "icon": "charger",
+    "description": "A travel charger that works from any 16 A household socket, with adjustable current for weaker wiring.",
+    "highlights": [
+      "8–16 A adjustable",
+      "IP66 control box",
+      "6 m cable",
+      "Earth-fault protection"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "Up to 3.3 kW"
+      },
+      {
+        "label": "Connector",
+        "value": "Type 2"
+      },
+      {
+        "label": "Cable",
+        "value": "6 m"
+      }
+    ],
+    "inTheBox": [
+      "Charger",
+      "Carry bag",
+      "Wall hook"
+    ],
+    "warrantyMonths": 24,
+    "category": "chargers",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#b8860b",
+    "imageUrl": "/images/products/chg-portable-3kw.jpg",
+    "sku": "VD-CHG-101",
+    "createdAt": "2026-08-21T00:00:00.000Z",
+    "unitsSold": 92
+  },
+  {
+    "id": "chg-wallbox-7kw",
+    "name": "WallBox 7.4 kW Smart Charger",
+    "brand": "Orbit Charge",
+    "price": 42999,
+    "rating": 4.7,
+    "reviewCount": 256,
+    "availability": "in_stock",
+    "shortDescription": "Wi-Fi wall charger with scheduling and solar mode. Installation included.",
+    "compatibility": "All cars with a Type 2 port",
+    "icon": "charger",
+    "description": "Charges most cars overnight. Schedule off-peak charging, track energy use and charge from solar surplus via the app.",
+    "highlights": [
+      "Installation included",
+      "Off-peak scheduling",
+      "Solar surplus mode",
+      "RFID lock"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "7.4 kW single-phase"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Wi-Fi, Bluetooth"
+      }
+    ],
+    "inTheBox": [
+      "Wall charger",
+      "5 m tethered cable",
+      "RFID cards (2)",
+      "Installation"
+    ],
+    "warrantyMonths": 36,
+    "category": "chargers",
+    "currency": "INR",
+    "compareAtPrice": 49999,
+    "tint": "#b8860b",
+    "imageUrl": "/images/products/chg-wallbox-7kw.jpg",
+    "sku": "VD-CHG-102",
+    "createdAt": "2026-10-15T00:00:00.000Z",
+    "unitsSold": 90
+  },
+  {
+    "id": "chg-scooter-fast",
+    "name": "Scooter Fast Charger 1.2 kW",
+    "brand": "Gridline",
+    "price": 6999,
+    "rating": 4.1,
+    "reviewCount": 142,
+    "availability": "in_stock",
+    "shortDescription": "Charges a 3 kWh scooter battery from 0 to 80% in about 2 hours.",
+    "compatibility": "Electric scooters with 60–72 V batteries",
+    "icon": "charger",
+    "description": "An off-board fast charger that roughly halves charging time compared with the standard charger.",
+    "highlights": [
+      "0–80% in ~2 h",
+      "Fan-cooled",
+      "Auto cut-off"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "1.2 kW"
+      }
+    ],
+    "inTheBox": [
+      "Charger",
+      "Mains cable"
+    ],
+    "warrantyMonths": 12,
+    "category": "chargers",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#b8860b",
+    "imageUrl": "/images/products/chg-scooter-fast.jpg",
+    "sku": "VD-CHG-103",
+    "createdAt": "2026-11-04T00:00:00.000Z",
+    "unitsSold": 58
+  },
+  {
+    "id": "chg-type2-cable",
+    "name": "Type 2 to Type 2 Charging Cable",
+    "brand": "Orbit Charge",
+    "price": 11499,
+    "rating": 4.6,
+    "reviewCount": 175,
+    "availability": "in_stock",
+    "shortDescription": "22 kW-rated, 7 m cable for public AC charging points.",
+    "compatibility": "All cars with a Type 2 port",
+    "icon": "cable",
+    "description": "A flexible 7 m cable for untethered public chargers, rated for three-phase charging up to 22 kW.",
+    "highlights": [
+      "Rated 32 A three-phase",
+      "7 m length",
+      "Weatherproof caps"
+    ],
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "32 A, 22 kW"
+      },
+      {
+        "label": "Length",
+        "value": "7 m"
+      }
+    ],
+    "inTheBox": [
+      "Cable",
+      "Storage bag"
+    ],
+    "warrantyMonths": 24,
+    "category": "chargers",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#b8860b",
+    "imageUrl": "/images/products/chg-type2-cable.jpg",
+    "sku": "VD-CHG-104",
+    "createdAt": "2026-07-22T00:00:00.000Z",
+    "unitsSold": 50
+  },
+  {
+    "id": "chg-adapter-15a",
+    "name": "15 A to 16 A Socket Adapter",
+    "brand": "Kinetik Parts",
+    "price": 799,
+    "rating": 3.9,
+    "reviewCount": 88,
+    "availability": "in_stock",
+    "shortDescription": "Heavy-duty adapter with a thermal cut-off.",
+    "compatibility": "Portable chargers",
+    "icon": "adapter",
+    "description": "Lets you use a portable charger from a 15 A socket safely, with a thermal fuse that cuts power if the plug overheats.",
+    "highlights": [
+      "Thermal cut-off",
+      "Brass pins",
+      "ISI marked"
+    ],
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "16 A, 250 V"
+      }
+    ],
+    "inTheBox": [
+      "Adapter"
+    ],
+    "warrantyMonths": 6,
+    "category": "chargers",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#b8860b",
+    "imageUrl": null,
+    "sku": "VD-CHG-105",
+    "createdAt": "2026-05-03T00:00:00.000Z",
+    "unitsSold": 35
+  },
+  {
+    "id": "stn-home-11kw",
+    "name": "HomeStation 11 kW Pedestal",
+    "brand": "Orbit Charge",
+    "price": 89999,
+    "rating": 4.6,
+    "reviewCount": 64,
+    "availability": "in_stock",
+    "shortDescription": "Free-standing three-phase charger for driveways and villas.",
+    "compatibility": "All cars with a Type 2 port",
+    "icon": "station",
+    "description": "A weatherproof pedestal charger for open parking. Includes a site survey, civil work and wiring up to 15 m.",
+    "highlights": [
+      "Site survey & install included",
+      "Three-phase 11 kW",
+      "Load balancing"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "11 kW three-phase"
+      },
+      {
+        "label": "Rating",
+        "value": "IP65, IK10"
+      }
+    ],
+    "inTheBox": [
+      "Pedestal charger",
+      "Installation up to 15 m"
+    ],
+    "warrantyMonths": 36,
+    "category": "charging-stations",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#3f6f8a",
+    "imageUrl": "/images/products/stn-home-11kw.jpg",
+    "sku": "VD-STN-101",
+    "createdAt": "2026-09-10T00:00:00.000Z",
+    "unitsSold": 55
+  },
+  {
+    "id": "stn-society-dual",
+    "name": "Society Dual-Port 2 × 7.4 kW",
+    "brand": "Orbit Charge",
+    "price": 149999,
+    "rating": 4.5,
+    "reviewCount": 22,
+    "availability": "pre_order",
+    "shortDescription": "Shared charger for housing societies with per-user billing.",
+    "compatibility": "All cars with a Type 2 port",
+    "icon": "station",
+    "description": "Two ports with RFID and app-based billing, so residents pay only for what they use. Managed through a web dashboard.",
+    "highlights": [
+      "Per-user billing",
+      "Two 7.4 kW ports",
+      "Admin dashboard",
+      "OCPP 1.6J"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "2 × 7.4 kW"
+      }
+    ],
+    "inTheBox": [
+      "Dual-port charger",
+      "RFID cards (20)",
+      "Installation",
+      "1-year software plan"
+    ],
+    "warrantyMonths": 36,
+    "category": "charging-stations",
+    "currency": "INR",
+    "compareAtPrice": 169999,
+    "tint": "#3f6f8a",
+    "imageUrl": "/images/products/stn-society-dual.jpg",
+    "sku": "VD-STN-102",
+    "createdAt": "2026-11-17T00:00:00.000Z",
+    "unitsSold": 25
+  },
+  {
+    "id": "stn-dc-30kw",
+    "name": "Compact DC Fast Station 30 kW",
+    "brand": "Gridline",
+    "price": 649999,
+    "rating": 4.4,
+    "reviewCount": 9,
+    "availability": "pre_order",
+    "shortDescription": "CCS2 fast charger for offices, hotels and fleets.",
+    "compatibility": "Cars with CCS2 fast charging",
+    "icon": "station",
+    "description": "A wall-mount DC charger that adds about 150 km of range in 30 minutes. Sold with installation and a commissioning visit.",
+    "highlights": [
+      "CCS2 connector",
+      "~150 km in 30 min",
+      "OCPP 2.0.1"
+    ],
+    "specs": [
+      {
+        "label": "Output",
+        "value": "30 kW DC"
+      },
+      {
+        "label": "Input",
+        "value": "415 V three-phase"
+      }
+    ],
+    "inTheBox": [
+      "DC charger",
+      "Installation & commissioning"
+    ],
+    "warrantyMonths": 24,
+    "category": "charging-stations",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#3f6f8a",
+    "imageUrl": "/images/products/stn-dc-30kw.jpg",
+    "sku": "VD-STN-103",
+    "createdAt": "2026-11-21T00:00:00.000Z",
+    "unitsSold": 15
+  },
+  {
+    "id": "spr-brake-pads",
+    "name": "Regen-Optimised Brake Pads",
+    "brand": "Kinetik Parts",
+    "price": 2499,
+    "rating": 4.5,
+    "reviewCount": 134,
+    "availability": "in_stock",
+    "shortDescription": "Low-dust ceramic pads tuned for vehicles with regenerative braking.",
+    "compatibility": "Most electric cars (front axle — check pad shape)",
+    "icon": "brake",
+    "description": "EVs use their friction brakes less, so pads can glaze. These ceramic pads resist glazing and corrosion and stay quiet.",
+    "highlights": [
+      "Anti-corrosion backing",
+      "Low dust",
+      "Quiet"
+    ],
+    "specs": [
+      {
+        "label": "Compound",
+        "value": "Ceramic"
+      }
+    ],
+    "inTheBox": [
+      "Brake pads (4)",
+      "Shims"
+    ],
+    "warrantyMonths": 12,
+    "category": "spare-parts",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#4b5057",
+    "imageUrl": null,
+    "sku": "VD-SPR-101",
+    "createdAt": "2026-06-22T00:00:00.000Z",
+    "unitsSold": 62
+  },
+  {
+    "id": "spr-scooter-tyre",
+    "name": "Tubeless Scooter Tyre 90/90-12",
+    "brand": "Kinetik Parts",
+    "price": 1899,
+    "rating": 4.3,
+    "reviewCount": 211,
+    "availability": "in_stock",
+    "shortDescription": "Low-rolling-resistance tyre that adds range.",
+    "compatibility": "Scooters with 12-inch wheels",
+    "icon": "tyre",
+    "description": "A silica compound with low rolling resistance for a few extra kilometres per charge, without giving up wet grip.",
+    "highlights": [
+      "Low rolling resistance",
+      "Wet-grip compound",
+      "Tubeless"
+    ],
+    "specs": [
+      {
+        "label": "Size",
+        "value": "90/90-12"
+      }
+    ],
+    "inTheBox": [
+      "Tyre"
+    ],
+    "warrantyMonths": 12,
+    "category": "spare-parts",
+    "currency": "INR",
+    "compareAtPrice": 2299,
+    "tint": "#4b5057",
+    "imageUrl": "/images/products/spr-scooter-tyre.jpg",
+    "sku": "VD-SPR-102",
+    "createdAt": "2026-09-15T00:00:00.000Z",
+    "unitsSold": 68
+  },
+  {
+    "id": "spr-wiper-blades",
+    "name": "Aero Wiper Blade Set",
+    "brand": "Ampwise",
+    "price": 1199,
+    "rating": 4.2,
+    "reviewCount": 97,
+    "availability": "in_stock",
+    "shortDescription": "Frameless blades with a quiet graphite coating.",
+    "compatibility": "Most electric cars",
+    "icon": "wiper",
+    "description": "Frameless blades that stay pressed to the glass at speed and run quietly, which matters in a silent EV cabin.",
+    "highlights": [
+      "Graphite coated",
+      "Frameless",
+      "Tool-free fitting"
+    ],
+    "specs": [
+      {
+        "label": "Sizes",
+        "value": "24\" + 16\""
+      }
+    ],
+    "inTheBox": [
+      "Driver blade",
+      "Passenger blade"
+    ],
+    "warrantyMonths": 6,
+    "category": "spare-parts",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#4b5057",
+    "imageUrl": null,
+    "sku": "VD-SPR-103",
+    "createdAt": "2026-04-23T00:00:00.000Z",
+    "unitsSold": 42
+  },
+  {
+    "id": "spr-controller",
+    "name": "Motor Controller Unit (Scooter)",
+    "brand": "Kinetik Parts",
+    "price": 12999,
+    "rating": 4,
+    "reviewCount": 31,
+    "availability": "in_stock",
+    "shortDescription": "Genuine replacement controller, fitted at a service centre.",
+    "compatibility": "72 V hub-motor scooters",
+    "icon": "controller",
+    "description": "The genuine replacement for the scooter’s motor controller. Fitted and configured by our technicians.",
+    "highlights": [
+      "Genuine part",
+      "Fitting included",
+      "Firmware matched to your scooter"
+    ],
+    "specs": [
+      {
+        "label": "Rating",
+        "value": "72 V, 60 A"
+      }
+    ],
+    "inTheBox": [
+      "Controller",
+      "Fitting at service centre"
+    ],
+    "warrantyMonths": 12,
+    "category": "spare-parts",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#4b5057",
+    "imageUrl": null,
+    "sku": "VD-SPR-104",
+    "createdAt": "2026-08-11T00:00:00.000Z",
+    "unitsSold": 20
+  },
+  {
+    "id": "spr-cabin-filter",
+    "name": "HEPA Cabin Air Filter",
+    "brand": "Ampwise",
+    "price": 1299,
+    "rating": 4.6,
+    "reviewCount": 266,
+    "availability": "in_stock",
+    "shortDescription": "Captures PM2.5 and pollen, with an activated-carbon layer.",
+    "compatibility": "Most electric cars",
+    "icon": "part",
+    "description": "A HEPA-grade filter with activated carbon that removes fine dust, pollen and odours from cabin air.",
+    "highlights": [
+      "Captures 99% of PM2.5",
+      "Activated carbon",
+      "Replace every 12 months"
+    ],
+    "specs": [
+      {
+        "label": "Grade",
+        "value": "HEPA H13"
+      }
+    ],
+    "inTheBox": [
+      "Filter"
+    ],
+    "warrantyMonths": 0,
+    "category": "spare-parts",
+    "currency": "INR",
+    "compareAtPrice": null,
+    "tint": "#4b5057",
+    "imageUrl": "/images/products/spr-cabin-filter.jpg",
+    "sku": "VD-SPR-105",
+    "createdAt": "2026-10-05T00:00:00.000Z",
+    "unitsSold": 74
+  }
+]

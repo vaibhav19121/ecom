@@ -1,0 +1,23 @@
+# DOMAIN comes from the server's environment file (via docker-compose.prod.yml).
+# Caddy gets and renews the HTTPS certificate for it automatically.
+{$DOMAIN} {
+	# API: Spring Boot. Caddy passes the chat's server-sent events through unbuffered.
+	handle /api/* {
+		reverse_proxy app:8080
+	}
+
+	# Everything else: the React build. Unknown paths get index.html for the client-side router.
+	handle {
+		root * /srv
+		encode zstd gzip
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

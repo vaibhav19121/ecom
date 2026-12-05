@@ -29,8 +29,14 @@ public class JwtService {
 
         Date now = new Date();
 
-        return Jwts.builder()
-            .subject(user.getUsername())
+        var builder = Jwts.builder().subject(user.getUsername());
+        // Informational only (the server reloads the user on every request); lets the
+        // storefront's mock handlers recognise a real session during the migration.
+        if (user instanceof com.app.ecom.entity.User u) {
+            builder.claim("role", u.getRole().value()).claim("name", u.getName()).claim("uid", String.valueOf(u.getId()));
+        }
+
+        return builder
             .issuedAt(now)
             .expiration(new Date(now.getTime() + expiration))
             .signWith(getSigningKey())

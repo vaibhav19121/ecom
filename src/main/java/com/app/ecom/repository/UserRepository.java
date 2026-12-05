@@ -5,19 +5,31 @@ import com.app.ecom.enums.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificationExecutor<User> {
 
     Optional<User> findByEmail(String email);
 
     boolean existsByEmail(String email);
 
+    Optional<User> findByEmailIgnoreCase(String email);
+
+    boolean existsByEmailIgnoreCase(String email);
+
     Page<User> findByRole(Role role, Pageable pageable);
 
     long countByRole(Role role);
+
+    @org.springframework.data.jpa.repository.Query(
+        "SELECT u.createdAt FROM User u WHERE u.role = :role AND u.createdAt >= :from AND u.createdAt < :to")
+    java.util.List<java.time.LocalDateTime> signupsBetween(
+        @org.springframework.data.repository.query.Param("role") Role role,
+        @org.springframework.data.repository.query.Param("from") java.time.LocalDateTime from,
+        @org.springframework.data.repository.query.Param("to") java.time.LocalDateTime to);
 
 }

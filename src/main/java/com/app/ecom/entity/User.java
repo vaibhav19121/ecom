@@ -1,6 +1,7 @@
 package com.app.ecom.entity;
 
 import com.app.ecom.enums.Role;
+import com.app.ecom.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.Getter;
@@ -31,10 +32,25 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
+    @Column(length = 30)
+    private String phone;
+
     @Enumerated(EnumType.STRING)
+    @Column(length = 20)
     private Role role = Role.USER;
 
+    /** Null on rows created before statuses existed; treated as ACTIVE. */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private UserStatus status = UserStatus.ACTIVE;
+
+    private LocalDateTime lastLoginAt;
+
     private LocalDateTime createdAt;
+
+    public boolean isActive() {
+        return status == null || status == UserStatus.ACTIVE;
+    }
 
     @PrePersist
     public void onCreate() {
@@ -70,6 +86,6 @@ public class User implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return isActive();
     }
 }
